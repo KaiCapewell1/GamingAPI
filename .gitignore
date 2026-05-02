@@ -1,0 +1,9 @@
+# Ignore the scripts
+getdata.py
+showdb.py
+
+# Ignore the actual data (Very important, it's a huge file)
+data.db
+
+# Ignore your credentials
+auth.py
