@@ -15,7 +15,8 @@ def createDb():
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 username TEXT UNIQUE NOT NULL,
                 password TEXT NOT NULL,
-                api_key TEXT
+                api_key TEXT,
+                role TEXT NOT NULL DEFAULT 'user'
             )
         """)
         conn.commit()
@@ -25,7 +26,7 @@ def _get_conn():
         conn.row_factory = sqlite3.Row  
         return conn
 
-def Search_db(current_username):
+def Search_username(current_username):
     query = "SELECT username FROM Users WHERE username = ?"
     with _get_conn() as conn:
         cursor = conn.cursor()
@@ -52,5 +53,7 @@ def add_user(username, password, api_key):
          return False
 
      
+import sys
+
 if __name__ == "__main__":
     createDb()
